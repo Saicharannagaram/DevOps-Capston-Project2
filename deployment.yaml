@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: capstone2-website
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: capstone2-website
+  template:
+    metadata:
+      labels:
+        app: capstone2-website
+    spec:
+      containers:
+        - name: website
+          image: saicharannagaram/capstone2-website:v1
+          ports:
+            - containerPort: 80
